@@ -1,0 +1,9 @@
+{
+  "name":"JOBHUNTER AI - Daily report endpoint",
+  "nodes":[
+    {"parameters":{"rule":{"interval":[{"field":"cronExpression","expression":"0 22 * * *"}]}},"id":"b3d20d11-92c5-4f08-9e70-0c3d5b1f1001","name":"Daily 22:00 IST","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.2,"position":[240,300]},
+    {"parameters":{"url":"http://backend:8080/api/reports/daily","options":{"timeout":30000}},"id":"b3d20d11-92c5-4f08-9e70-0c3d5b1f1002","name":"Get daily report","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[500,300]}
+  ],
+  "connections":{"Daily 22:00 IST":{"main":[[{"node":"Get daily report","type":"main","index":0}]]}},
+  "active":false,"settings":{"executionOrder":"v1","timezone":"Asia/Kolkata"},"versionId":"1"
+}

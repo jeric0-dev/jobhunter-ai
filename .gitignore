@@ -1,0 +1,29 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build output and dependencies
+**/node_modules/
+**/dist/
+**/target/
+**/.vite/
+**/*.log
+
+# Local database dumps and runtime data (keep Flyway migration SQL tracked)
+*_backup*.sql
+backup*.sql
+*.dump
+*.backup
+**/data/
+**/uploads/
+**/storage/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

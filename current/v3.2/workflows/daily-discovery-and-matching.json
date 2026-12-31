@@ -1,0 +1,10 @@
+{
+  "name": "JOBHUNTER AI - Daily discovery and matching",
+  "nodes": [
+    {"parameters":{"rule":{"interval":[{"field":"cronExpression","expression":"0 7 * * *"}]}},"id":"7e6a9d12-8a80-4a8a-b5a8-0b6e6c7b0001","name":"Daily 07:00 IST","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.2,"position":[240,300]},
+    {"parameters":{"method":"POST","url":"http://backend:8080/api/jobs/discover","options":{"timeout":120000}},"id":"7e6a9d12-8a80-4a8a-b5a8-0b6e6c7b0002","name":"Discover configured public ATS boards","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[500,300]},
+    {"parameters":{"method":"POST","url":"http://backend:8080/api/matching/run","options":{"timeout":120000}},"id":"7e6a9d12-8a80-4a8a-b5a8-0b6e6c7b0003","name":"Score new jobs","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[760,300]}
+  ],
+  "connections":{"Daily 07:00 IST":{"main":[[{"node":"Discover configured public ATS boards","type":"main","index":0}]]},"Discover configured public ATS boards":{"main":[[{"node":"Score new jobs","type":"main","index":0}]]}},
+  "active":false,"settings":{"executionOrder":"v1","timezone":"Asia/Kolkata"},"versionId":"1"
+}

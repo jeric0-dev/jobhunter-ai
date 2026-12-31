@@ -1,30 +1,14 @@
-# JOBHUNTER AI — Roadmap and Release Scope
+# JOBHUNTER AI — Release Roadmap
 
-## v1.0
-- Initial dashboard and candidate profile
-- Public Greenhouse/Lever discovery for configured identifiers
-- Manual job import
-- Deterministic baseline matching
-- Application preparation and n8n workflow examples
+- v1.0: Initial local-first job discovery, matching and application preparation.
+- v2.1: Job management, employer questions and resume metadata.
+- v3.1: Local Ollama career chatbot.
+- v3.2: Resume-driven multi-role search, PDF/DOCX/TXT extraction, master data and reusable answers.
 
-## v2.1
-- Job edit, soft delete, bulk delete, clear-all and archive
-- Employer question/answer workflow
-- Resume-version text and metadata management
-- Application status tracker
-
-## v3.1
-- AI Chatbot navigation module
-- Local Ollama career assistant endpoint
-- Organized release repository and documentation
-- Existing v2.1 management features retained
-
-## Planned (not included in v3.1)
-- Persistent chatbot threads and searchable history
-- PDF/DOCX resume parsing and tailored exports
-- Supported browser form inspection and question capture
-- Platform-specific ATS adapters with compliance review
-- User-approved browser assistance and application audit trail
-- Authentication and role-based access before network exposure
-
-Roadmap items are not implemented features. Refer to each release README for actual scope.
+Planned future work (not included in v3.2):
+- Browser-assisted employer form inspection for supported sites, with explicit user approval.
+- Persistent chat history.
+- OCR for scanned resumes.
+- More public ATS adapters and source-specific freshness normalization.
+- Application packet generation and reviewable form-fill automation for permitted employer portals.
+- Authentication, audit trail and encrypted storage before any network exposure.

@@ -75,3 +75,14 @@ Open a Pull Request, review the diff, then merge to `main`.
 
 ## Repository hygiene
 Keep `main` stable. Tag releases (`v1.0.0`, `v2.1.0`, `v3.1.0`). Keep historical code under `releases/` and active work under `current/`. Never store `.env`, personal resumes or database dumps in Git.
+
+
+## v3.2 release tag
+
+```bash
+git add .
+git commit -m "Release JOBHUNTER AI v3.2 resume-driven search"
+git tag -a v3.2.0 -m "JOBHUNTER AI v3.2"
+git push origin main
+git push origin v3.2.0
+```

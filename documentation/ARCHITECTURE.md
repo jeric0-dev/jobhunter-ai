@@ -1,36 +1,27 @@
-# JOBHUNTER AI — Architecture
-
-## Component view
+# JOBHUNTER AI — Architecture (v3.2)
 
 ```text
 Browser
   -> React + Vite assets served by Nginx :3000
-  -> /api/* reverse proxy
   -> Spring Boot REST API :8080
-       -> PostgreSQL 17 (jobs, profile, applications, questions, resumes)
-       -> Ollama :11434 (chat and job explanation)
-n8n :5678 -> scheduled HTTP workflows -> Spring Boot API
+       -> PostgreSQL 17 + Flyway
+            jobs, applications, questions, resume_versions,
+            candidate_master_data, application_answer_memory
+       -> Ollama :11434
+n8n :5678 -> scheduled HTTP workflows -> Spring Boot
 ```
 
-Published ports bind to `127.0.0.1` by default. Do not expose the stack publicly without authentication, TLS, rate limiting, secret management and a security review.
+## Resume-driven matching
+The master resume text is extracted from PDF/DOCX/TXT using Apache Tika. MatchingService uses the master resume's recognized skill terms, candidate_skills and profile values. This is a deterministic baseline matcher, not an LLM hiring decision.
 
-## Stack
-Java 21, Spring Boot 3.5, Spring JDBC, PostgreSQL 17, Flyway, React, Vite, Nginx, Ollama, n8n and Docker Compose.
+## Search
+`POST /api/jobs/search` triggers configured public Greenhouse/Lever discovery, filters the stored job set by role, location, experience and freshness, and returns generated LinkedIn/Naukri search URLs. It does not crawl or scrape restricted platform pages. Posting-date freshness falls back to discovery time when source posting date is absent.
 
-## Data model
-Flyway migrations live under `backend/src/main/resources/db/migration/`. V1 creates the initial profile/job/application schema. V2 adds job archive/deletion fields, resume-version metadata, employer questions and application events.
+## Answer memory
+Candidate master data stores explicit reusable facts. Application answer memory stores verified question/answer pairs. Question creation looks up recognized master-data keys or an exact normalized prior question. Answering a recognized question can update the relevant master-data key. Users must review suggestions before using them.
 
-## Chat flow
-1. React posts `POST /api/assistant/chat` with role/content messages.
-2. Spring checks that messages exist.
-3. OllamaService sends up to the last 12 messages plus a candidate-context prompt to Ollama `/api/generate`.
-4. The API returns `{ model, reply }`.
-5. React renders the response.
+## Resume upload
+`POST /api/resumes/upload` accepts PDF, DOCX or TXT up to 8 MB, extracts text and stores it in `resume_versions`. Email and phone pattern matches are stored as unverified extracted master data for user review. OCR for image-only PDFs is not included.
 
-Chat history is not persisted. Ollama is local-model inference, not web browsing.
-
-## Job discovery
-Only explicitly configured public Greenhouse and Lever identifiers are queried. LinkedIn, Naukri and Indeed are not scraped; import jobs from user-provided alerts/details.
-
-## Application safety
-v3.1 prepares and tracks application records; it does not submit third-party forms automatically. Never bypass CAPTCHA, authentication, anti-bot or access-control restrictions. Employer questions must be answered truthfully.
+## Application boundary
+This release captures questions manually and prepares application data. It does not detect third-party browser forms or auto-submit LinkedIn/Naukri applications. Browser automation must respect each platform's terms, user authentication, CAPTCHA and anti-bot controls.

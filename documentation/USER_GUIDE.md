@@ -1,47 +1,52 @@
-# JOBHUNTER AI — User Guide
+# JOBHUNTER AI — User Guide (v3.2)
 
-## Candidate profile
-The starter profile is configured for a Java Backend Developer search: 3+ years, ₹12–18 LPA target, 60-day notice period, India, product companies, and remote/hybrid/onsite preferences. Verify all profile details before relying on matching.
+## 1. Upload your resume
+Open **Resume Manager** and upload PDF, DOCX or TXT (maximum 8 MB). Apache Tika extracts selectable text and saves the upload as a resume version. The selected master resume is used for matching and AI job assessment. Scanned PDFs without embedded text need OCR, which is not included. Review extracted contact details in Master Data; resume extraction is not guaranteed to be correct.
 
-## Overview
-Shows discovered jobs, shortlisted roles, prepared applications and pending questions.
+## 2. Search jobs
+Open **Search Jobs** and enter:
+- Job role (any role; no Java-only restriction)
+- Location
+- Minimum and maximum experience
+- Job freshness
 
-## Job Discovery
-- Discover jobs queries only public Greenhouse and Lever boards whose identifiers you configure.
-- Add job imports a user-provided alert or URL.
-- Edit updates stored details.
-- Delete, Delete selected and Clear all soft-delete jobs.
-- Archive hides a job without deleting it.
-- Search filters by title, company, location and source.
+Click **Search jobs**. The application discovers configured public Greenhouse and Lever boards and filters available stored jobs by your criteria. The page also creates LinkedIn and Naukri search links using the role/location you entered. Those platform results open on their own websites; they are not scraped into the dashboard by v3.2.
 
-Deleting a discovered job is designed to preserve application history. This is not a universal search engine: configure verified public ATS board slugs or import jobs from alerts.
+A freshness filter uses the posting date when a source supplies it, otherwise the local discovery timestamp. This fallback can make older postings appear recent after first import; verify the employer's original posting date.
 
-## Matching and AI review
-The baseline match score is deterministic and is a sorting aid, not a guarantee. Local Ollama job assessments may be inaccurate. Verify salary, seniority, location and skills against the employer's original listing.
+## 3. Match and prepare
+Run matching to score jobs against master resume text, candidate skills and profile preferences. Scores are a ranking aid, not a hiring prediction. Review the employer description, location, experience and compensation before preparing an application.
 
-## Applications
-Prepare an application record from a job. Track statuses such as `READY_TO_APPLY`, `PENDING_ANSWERS`, `PENDING_REVIEW`, `APPLIED`, `INTERVIEW`, `REJECTED`, `OFFER`, `WITHDRAWN` and `FAILED`. Only mark a job as applied after the employer confirms submission.
+## 4. Questions and answer reuse
+In Applications, prepare an application. When an employer form asks for a missing fact, open Questions, select the application and capture the question. The application changes to `PENDING_ANSWERS`.
 
-## Questions
-Employer questions can be recorded against an application. Save truthful answers and review them. Required unanswered questions should keep the application in `PENDING_ANSWERS`. Automatic browser detection of live employer forms is not included in v3.1.
+Answer truthfully. Answers are stored in the verified answer history. Recognized answers such as address, email, phone, name, LinkedIn URL and notice period are also added to Candidate Master Data. When the same or a recognized question appears later, the app can suggest the saved answer. Confirm it is still correct before reuse. When required questions are answered, the application moves to `PENDING_REVIEW`.
 
-## Resume Manager
-Create named resume versions and paste extracted text. Mark one as master. This release stores text and file-name metadata; binary PDF/DOCX upload and parsing are not included. Never let AI invent employers, dates, achievements, metrics or qualifications.
+v3.2 does not automatically inspect a live employer form or detect questions in the browser. Capture the question in the Questions screen.
 
-## AI Chatbot
-Select **AI Chatbot** in the left navigation. Ask about Java/backend topics, interview preparation, resume wording, salary negotiation or how to use JOBHUNTER. The last 12 messages are sent to local Ollama. Chat history is currently kept in browser component state, not persisted in PostgreSQL.
+## 5. Candidate Master Data
+Store reusable facts such as:
+- Full name
+- Email and phone
+- Address
+- LinkedIn URL
+- Current title and experience
+- Notice period
+- Other employer-specific facts
 
-The chatbot is not an internet-connected ChatGPT replacement and does not browse live websites. Do not enter passwords, OTPs, API keys or other secrets. Verify important answers.
+Edit or delete stale values. Values extracted from a resume are marked unverified until reviewed or saved as user-verified.
 
-## n8n
-Import the JSON workflows under `current/v3.1/workflows/`. Review node URLs, set timezone to `Asia/Kolkata`, test manually, then activate.
+## 6. Application submission
+v3.2 prepares candidate information and tracks application state. Final review and submission remain user-controlled. Do not use this application to bypass CAPTCHA, authentication, anti-bot controls or platform restrictions. LinkedIn and Naukri are opened as external search destinations.
+
+## 7. AI chatbot
+The local Ollama assistant can help with job descriptions, interview preparation, resume wording and career questions. AI responses can be wrong; verify all factual claims.
 
 ## Troubleshooting
 ```bash
 sudo docker compose ps
-sudo docker compose logs --tail=100 backend
+sudo docker compose logs --tail=150 backend
 sudo docker compose logs --tail=100 frontend
 sudo docker compose logs --tail=100 ollama
 sudo docker compose exec ollama ollama list
-sudo docker compose exec ollama ollama pull qwen2.5:3b
 ```
